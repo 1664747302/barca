@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barca.mapper.LikeMapper">
+
+    <resultMap id="PostLikeResultMap" type="com.barca.entity.PostLike">
+        <id property="id" column="id"/>
+        <result property="postId" column="post_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <insert id="insert">
+        INSERT IGNORE INTO post_like (post_id, user_id)
+        VALUES (#{postId}, #{userId})
+    </insert>
+
+    <delete id="deleteByPostIdAndUserId">
+        DELETE FROM post_like
+        WHERE post_id = #{postId}
+          AND user_id = #{userId}
+    </delete>
+
+    <select id="countByPostId" parameterType="java.lang.Integer" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM post_like
+        WHERE post_id = #{postId}
+    </select>
+
+    <select id="countByPostIdAndUserId" resultType="java.lang.Integer">
+        SELECT COUNT(*)
+        FROM post_like
+        WHERE post_id = #{postId}
+          AND user_id = #{userId}
+    </select>
+
+    <select id="selectByPostIdAndUserId" resultMap="PostLikeResultMap">
+        SELECT id, post_id, user_id, create_time
+        FROM post_like
+        WHERE post_id = #{postId}
+          AND user_id = #{userId}
+        LIMIT 1
+    </select>
+</mapper>

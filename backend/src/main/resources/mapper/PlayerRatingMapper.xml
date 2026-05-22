@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barca.mapper.PlayerRatingMapper">
+
+    <resultMap id="PlayerRatingResultMap" type="com.barca.entity.PlayerRating">
+        <id property="id" column="id"/>
+        <result property="matchId" column="match_id"/>
+        <result property="playerId" column="player_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="rating" column="rating"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <resultMap id="PlayerRatingInfoResultMap" type="com.barca.dto.PlayerRatingInfoDTO">
+        <id property="playerId" column="player_id"/>
+        <result property="playerName" column="player_name"/>
+        <result property="number" column="number"/>
+        <result property="age" column="age"/>
+        <result property="position" column="position"/>
+        <result property="photo" column="photo"/>
+        <result property="avgScore" column="avg_score"/>
+        <result property="ratingCount" column="rating_count"/>
+        <result property="myRating" column="my_rating"/>
+        <result property="hasRated" column="has_rated"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.barca.entity.PlayerRating" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO player_rating (match_id, player_id, user_id, rating)
+        VALUES (#{matchId}, #{playerId}, #{userId}, #{rating})
+    </insert>
+
+    <select id="selectUserRating" resultMap="PlayerRatingResultMap">
+        SELECT id, match_id, player_id, user_id, rating, create_time, update_time
+        FROM player_rating
+        WHERE match_id = #{matchId}
+          AND player_id = #{playerId}
+          AND user_id = #{userId}
+    </select>
+
+    <select id="selectAverageByMatchId" resultMap="PlayerRatingInfoResultMap">
+        SELECT
+            p.id AS player_id,
+            p.name AS player_name,
+            p.number,
+            p.age,
+            p.position,
+            p.photo,
+            ROUND(AVG(pr.rating) * 2, 1) AS avg_score,
+            COUNT(pr.id) AS rating_count,
+            MAX(CASE WHEN pr.user_id = #{userId} THEN pr.rating END) AS my_rating,
+            CASE
+                WHEN MAX(CASE WHEN pr.user_id = #{userId} THEN pr.rating END) IS NULL THEN FALSE
+                ELSE TRUE
+            END AS has_rated
+        FROM match_player mp
+        INNER JOIN player p ON mp.player_id = p.id
+        LEFT JOIN player_rating pr ON pr.match_id = mp.match_id AND pr.player_id = mp.player_id
+        WHERE mp.match_id = #{matchId}
+          AND p.status = 1
+        GROUP BY p.id, p.name, p.number, p.age, p.position, p.photo
+        ORDER BY p.number IS NULL, p.number ASC, p.id ASC
+    </select>
+</mapper>

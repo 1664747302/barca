@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barca.mapper.CategoryMapper">
+
+    <resultMap id="CategoryResultMap" type="com.barca.entity.Category">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+    </resultMap>
+
+    <sql id="BaseColumnList">
+        id, name
+    </sql>
+
+    <insert id="insert" parameterType="com.barca.entity.Category" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO category (name)
+        VALUES (#{name})
+    </insert>
+
+    <update id="update" parameterType="com.barca.entity.Category">
+        UPDATE category
+        SET name = #{name}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById" parameterType="java.lang.Integer">
+        DELETE FROM category
+        WHERE id = #{id}
+    </delete>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultMap="CategoryResultMap">
+        SELECT <include refid="BaseColumnList"/>
+        FROM category
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectList" resultMap="CategoryResultMap">
+        SELECT <include refid="BaseColumnList"/>
+        FROM category
+        ORDER BY id ASC
+    </select>
+</mapper>

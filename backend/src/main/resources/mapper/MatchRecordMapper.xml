@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barca.mapper.MatchRecordMapper">
+
+    <resultMap id="MatchRecordResultMap" type="com.barca.entity.MatchRecord">
+        <id property="id" column="id"/>
+        <result property="opponent" column="opponent"/>
+        <result property="matchTime" column="match_time"/>
+        <result property="competition" column="competition"/>
+        <result property="barcaScore" column="barca_score"/>
+        <result property="opponentScore" column="opponent_score"/>
+        <result property="description" column="description"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="BaseColumnList">
+        id, opponent, match_time, competition, barca_score, opponent_score, description, status, create_time, update_time
+    </sql>
+
+    <insert id="insert" parameterType="com.barca.entity.MatchRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO match_record (opponent, match_time, competition, barca_score, opponent_score, description, status)
+        VALUES (#{opponent}, #{matchTime}, #{competition}, #{barcaScore}, #{opponentScore}, #{description}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.barca.entity.MatchRecord">
+        UPDATE match_record
+        SET opponent = #{opponent},
+            match_time = #{matchTime},
+            competition = #{competition},
+            barca_score = #{barcaScore},
+            opponent_score = #{opponentScore},
+            description = #{description}
+        WHERE id = #{id}
+          AND status = 1
+    </update>
+
+    <update id="deleteById" parameterType="java.lang.Integer">
+        UPDATE match_record
+        SET status = 0
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultMap="MatchRecordResultMap">
+        SELECT <include refid="BaseColumnList"/>
+        FROM match_record
+        WHERE id = #{id}
+          AND status = 1
+    </select>
+
+    <select id="selectPage" resultMap="MatchRecordResultMap">
+        SELECT <include refid="BaseColumnList"/>
+        FROM match_record
+        WHERE status = 1
+        ORDER BY match_time DESC, id DESC
+        LIMIT #{offset}, #{pageSize}
+    </select>
+
+    <select id="countList" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM match_record
+        WHERE status = 1
+    </select>
+</mapper>

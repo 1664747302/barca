@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.barca.mapper.CommentMapper">
+
+    <resultMap id="CommentResultMap" type="com.barca.entity.Comment">
+        <id property="id" column="id"/>
+        <result property="postId" column="post_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="content" column="content"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <resultMap id="CommentInfoResultMap" type="com.barca.dto.CommentInfoDTO">
+        <id property="id" column="id"/>
+        <result property="postId" column="post_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="userNickname" column="user_nickname"/>
+        <result property="content" column="content"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="BaseColumnList">
+        id, post_id, user_id, content, status, create_time
+    </sql>
+
+    <sql id="InfoColumnList">
+        c.id,
+        c.post_id,
+        c.user_id,
+        u.nickname AS user_nickname,
+        c.content,
+        c.create_time
+    </sql>
+
+    <insert id="insert" parameterType="com.barca.entity.Comment" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO `comment` (post_id, user_id, content, status)
+        VALUES (#{postId}, #{userId}, #{content}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.barca.entity.Comment">
+        UPDATE `comment`
+        SET post_id = #{postId},
+            user_id = #{userId},
+            content = #{content},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <update id="deleteById" parameterType="java.lang.Integer">
+        UPDATE `comment`
+        SET status = 0
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" parameterType="java.lang.Integer" resultMap="CommentResultMap">
+        SELECT <include refid="BaseColumnList"/>
+        FROM `comment`
+        WHERE id = #{id}
+          AND status = 1
+    </select>
+
+    <select id="selectList" resultMap="CommentResultMap">
+        SELECT <include refid="BaseColumnList"/>
+        FROM `comment`
+        WHERE status = 1
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByPostId" parameterType="java.lang.Integer" resultMap="CommentResultMap">
+        SELECT <include refid="BaseColumnList"/>
+        FROM `comment`
+        WHERE post_id = #{postId}
+          AND status = 1
+        ORDER BY create_time ASC
+    </select>
+
+    <select id="selectByUserId" parameterType="java.lang.Integer" resultMap="CommentResultMap">
+        SELECT <include refid="BaseColumnList"/>
+        FROM `comment`
+        WHERE user_id = #{userId}
+          AND status = 1
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectInfoById" parameterType="java.lang.Integer" resultMap="CommentInfoResultMap">
+        SELECT <include refid="InfoColumnList"/>
+        FROM `comment` c
+        LEFT JOIN `user` u ON c.user_id = u.id
+        WHERE c.id = #{id}
+          AND c.status = 1
+    </select>
+
+    <select id="selectInfoList" resultMap="CommentInfoResultMap">
+        SELECT <include refid="InfoColumnList"/>
+        FROM `comment` c
+        LEFT JOIN `user` u ON c.user_id = u.id
+        WHERE c.status = 1
+        ORDER BY c.create_time DESC
+    </select>
+
+    <select id="selectInfoByPostId" parameterType="java.lang.Integer" resultMap="CommentInfoResultMap">
+        SELECT <include refid="InfoColumnList"/>
+        FROM `comment` c
+        LEFT JOIN `user` u ON c.user_id = u.id
+        WHERE c.post_id = #{postId}
+          AND c.status = 1
+        ORDER BY c.create_time ASC
+    </select>
+
+    <select id="selectInfoByUserId" parameterType="java.lang.Integer" resultMap="CommentInfoResultMap">
+        SELECT <include refid="InfoColumnList"/>
+        FROM `comment` c
+        LEFT JOIN `user` u ON c.user_id = u.id
+        WHERE c.user_id = #{userId}
+          AND c.status = 1
+        ORDER BY c.create_time DESC
+    </select>
+
+    <select id="countAll" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM `comment`
+        WHERE status = 1
+    </select>
+</mapper>

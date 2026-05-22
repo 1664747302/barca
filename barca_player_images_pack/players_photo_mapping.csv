@@ -1,0 +1,24 @@
+number,name,position,photo
+13,Joan Garcia,Goalkeeper,/images/players/13_Joan_Garcia.png
+25,Wojciech Szczesny,Goalkeeper,/images/players/25_Wojciech_Szczesny.png
+2,Joao Cancelo,Defender,/images/players/02_Joao_Cancelo.png
+3,Alejandro Balde,Defender,/images/players/03_Alejandro_Balde.png
+4,Ronald Araujo,Defender,/images/players/04_Ronald_Araujo.png
+5,Pau Cubarsi,Defender,/images/players/05_Pau_Cubarsi.png
+15,Andreas Christensen,Defender,/images/players/15_Andreas_Christensen.png
+18,Gerard Martin,Defender,/images/players/18_Gerard_Martin.png
+23,Jules Kounde,Defender,/images/players/23_Jules_Kounde.png
+24,Eric Garcia,Defender,/images/players/24_Eric_Garcia.png
+6,Gavi,Midfielder,/images/players/06_Gavi.png
+8,Pedri,Midfielder,/images/players/08_Pedri.png
+16,Fermin Lopez,Midfielder,/images/players/16_Fermin_Lopez.png
+17,Marc Casado,Midfielder,/images/players/17_Marc_Casado.png
+20,Dani Olmo,Midfielder,/images/players/20_Dani_Olmo.png
+21,Frenkie de Jong,Midfielder,/images/players/21_Frenkie_de_Jong.png
+22,Marc Bernal,Midfielder,/images/players/22_Marc_Bernal.png
+7,Ferran Torres,Forward,/images/players/07_Ferran_Torres.png
+9,Robert Lewandowski,Forward,/images/players/09_Robert_Lewandowski.png
+10,Lamine Yamal,Forward,/images/players/10_Lamine_Yamal.png
+11,Raphinha,Forward,/images/players/11_Raphinha.png
+14,Marcus Rashford,Forward,/images/players/14_Marcus_Rashford.png
+19,Roony Bardghji,Forward,/images/players/19_Roony_Bardghji.png
